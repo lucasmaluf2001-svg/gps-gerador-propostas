@@ -1,0 +1,30 @@
+[
+  {
+    "Seguradora": "SEGURADORA ALPHA",
+    "Emails": [
+      "cotacao.aero@seguradoraalpha.com.br",
+      "mariana.silva@seguradoraalpha.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA BETA",
+    "Emails": [
+      "aeronautico@seguradorabeta.com.br",
+      "gabriel.santos@seguradorabeta.com.br",
+      "priscila.costa@seguradorabeta.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA GAMMA",
+    "Emails": [
+      "cotacao.aeronautico@seguradoragamma.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA DELTA",
+    "Emails": [
+      "aviation@seguradoradelta.com.br",
+      "henrique.lima@seguradoradelta.com.br"
+    ]
+  }
+]

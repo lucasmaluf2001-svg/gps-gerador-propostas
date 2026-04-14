@@ -1,0 +1,42 @@
+[
+  {
+    "Seguradora": "SEGURADORA ALPHA",
+    "Emails": [
+      "contato@seguradoraalpha.com.br"
+    ],
+    "Comercial": [
+      "joao.silva@corretoranova.com.br",
+      "maria.santos@corretoranova.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA BETA",
+    "Emails": [
+      "relacionamento@seguradorabeta.com.br",
+      "andre.costa@seguradorabeta.com.br"
+    ],
+    "Comercial": [
+      "joao.silva@corretoranova.com.br",
+      "maria.santos@corretoranova.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA GAMMA",
+    "Emails": [
+      "pesquisa@seguradoragamma.com.br"
+    ],
+    "Comercial": [
+      "carlos.ferreira@corretoranova.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA DELTA",
+    "Emails": [
+      "nps@seguradoradelta.com.br",
+      "julia.almeida@seguradoradelta.com.br"
+    ],
+    "Comercial": [
+      "carlos.ferreira@corretoranova.com.br"
+    ]
+  }
+]

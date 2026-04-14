@@ -1,0 +1,83 @@
+[
+  {
+    "nome": "ANDRE",
+    "Arquivo": "ANDRE MOREIRA",
+    "Nível": "Interno",
+    "Emails": [
+      "andre.moreira@corretoranova.com.br"
+    ]
+  },
+  {
+    "nome": "BEATRIZ",
+    "Arquivo": "BEATRIZ CAMPOS",
+    "Nível": "Interno",
+    "Emails": [
+      "beatriz.campos@corretoranova.com.br"
+    ]
+  },
+  {
+    "nome": "CARLOS",
+    "Arquivo": "CARLOS SOUZA",
+    "Nível": "Sócio",
+    "Emails": [
+      "carlos.souza@corretoranova.com.br"
+    ]
+  },
+  {
+    "nome": "DANIELA",
+    "Arquivo": "DANIELA VIEIRA",
+    "Nível": "Interno",
+    "Emails": [
+      "daniela.vieira@corretoranova.com.br"
+    ]
+  },
+  {
+    "nome": "EDUARDO",
+    "Arquivo": "PARCEIRO ABC",
+    "Nível": "Externo",
+    "Emails": [
+      "eduardo@parceiroabc.com.br"
+    ]
+  },
+  {
+    "nome": "FERNANDA",
+    "Arquivo": "CONSULTORIA XYZ",
+    "Nível": "Externo",
+    "Emails": [
+      "fernanda@consultoriaxyz.com.br",
+      "contato@consultoriaxyz.com.br"
+    ]
+  },
+  {
+    "nome": "GABRIEL",
+    "Arquivo": "GABRIEL LIMA",
+    "Nível": "Interno",
+    "Emails": [
+      "gabriel.lima@corretoranova.com.br"
+    ]
+  },
+  {
+    "nome": "HELENA",
+    "Arquivo": "HELENA COSTA",
+    "Nível": "Sócio",
+    "Emails": [
+      "helena.costa@corretoranova.com.br"
+    ]
+  },
+  {
+    "nome": "IVAN",
+    "Arquivo": "CORRETORA NORTE",
+    "Nível": "Externo",
+    "Emails": [
+      "ivan@corretoranorte.com.br"
+    ]
+  },
+  {
+    "nome": "JULIA",
+    "Arquivo": "JULIA ALMEIDA",
+    "Nível": "Interno",
+    "Emails": [
+      "julia.almeida@corretoranova.com.br"
+    ]
+  }
+]

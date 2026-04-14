@@ -1,0 +1,94 @@
+# ========================
+# Ambiente virtual Python
+# ========================
+.venv/
+venv/
+env/
+
+# ========================
+# Cache / Bytecode Python
+# ========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ========================
+# Dados sensíveis / reais
+# ========================
+# Os arquivos JSON em data/ contêm contatos reais de seguradoras.
+# Use os arquivos *_exemplo.json para desenvolvimento/demonstração.
+gps_inter_risk/data/*.json
+!gps_inter_risk/data/*_exemplo.json
+
+# Uploads de clientes (propostas, documentos)
+uploads/
+gps_inter_risk/uploads/
+
+# Banco de dados local
+instance/
+*.db
+*.sqlite3
+
+# ========================
+# Credenciais e segredos
+# ========================
+.env
+gps_inter_risk/secret.txt
+
+# ========================
+# Logs
+# ========================
+logs/
+*.log
+
+# ========================
+# IDEs e editores
+# ========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ========================
+# Claude Code
+# ========================
+.claude/
+
+# ========================
+# Sistema operacional
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================
+# Versões antigas / testes
+# ========================
+gps_inter_risk/Atualização/
+deploy_teste/
+deploy_teste.zip
+templates_teste/
+teste_graph.py
+
+# ========================
+# Jupyter Notebooks
+# ========================
+.ipynb_checkpoints/
+
+# ========================
+# Pytest
+# ========================
+.pytest_cache/
+
+# ========================
+# Modelos de documentos (contêm branding real)
+# ========================
+gps_inter_risk/modelos/
+
+# ========================
+# Arquivos temporários
+# ========================
+*.tmp
+*.bak

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}GPS - Inter Risk{% endblock %}</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+  {% block extra_head %}{% endblock %}
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #0d1b2a;
+    }
+
+    /* ===== Navbar ===== */
+    #main-navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid #e4eaf3;
+      box-shadow: 0 1px 6px rgba(0, 43, 92, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 9999;
+      gap: 16px;
+      transition: box-shadow .25s ease;
+    }
+
+    #main-navbar.is-scrolled {
+      box-shadow: 0 4px 20px rgba(0, 43, 92, 0.12);
+    }
+
+    /* brand */
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #002b5c;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 500;
+      color: #7e95b0;
+      letter-spacing: .4px;
+    }
+
+    /* divider */
+    .navbar-sep {
+      width: 1px;
+      height: 22px;
+      background: #d6e0ed;
+      flex-shrink: 0;
+    }
+
+    /* links */
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .navbar-links::-webkit-scrollbar { display: none; }
+
+    .navbar-links a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #3d5a7a;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .navbar-links a i {
+      font-size: 11px;
+      color: #7e95b0;
+      transition: color .15s ease;
+    }
+
+    .navbar-links a:hover {
+      background: #eef4fb;
+      color: #002b5c;
+    }
+    .navbar-links a:hover i { color: #002b5c; }
+
+    .navbar-links a.active {
+      background: #002b5c;
+      color: #fff;
+    }
+    .navbar-links a.active i { color: rgba(255,255,255,.75); }
+
+    /* ===== Page wrapper ===== */
+    .page-wrap { padding-top: 56px; }
+
+    .page-wrap.centered {
+      min-height: calc(100vh - 56px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="main-navbar">
+    <a href="{{ url_for('main.pagina_inicial') }}" class="navbar-brand">
+      <img src="{{ url_for('static', filename='THB-Inter.png') }}" alt="Inter Risk" class="brand-logo">
+      <div class="brand-name">
+        <span class="brand-title">Inter Risk</span>
+        <span class="brand-sub">GPS · Ferramentas</span>
+      </div>
+    </a>
+
+    <div class="navbar-sep"></div>
+
+    <div class="navbar-links">
+      <a href="{{ url_for('main.pagina_inicial') }}">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+      <a href="{{ url_for('gerador_proposta.gerador_proposta') }}">
+        <i class="fa-solid fa-file-lines"></i> Propostas
+      </a>
+      <a href="{{ url_for('gerador_proposta.pedido_de_emissao') }}">
+        <i class="fa-solid fa-file-signature"></i> Emissão
+      </a>
+      <a href="{{ url_for('power_bi.power_bi') }}">
+        <i class="fa-solid fa-chart-column"></i> Power BI
+      </a>
+      <a href="{{ url_for('main.escolha_codigo_envio_email') }}">
+        <i class="fa-solid fa-envelope"></i> E-mail
+      </a>
+      <a href="{{ url_for('notas_debito.notas_debito') }}">
+        <i class="fa-solid fa-file-invoice-dollar"></i> Cobranças
+      </a>
+      <a href="{{ url_for('criador_ppt.criador_ppt') }}">
+        <i class="fa-solid fa-file-powerpoint"></i> PPT
+      </a>
+    </div>
+  </nav>
+
+  <div class="page-wrap {% if centered %}centered{% endif %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category if category != 'message' else 'info' }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+
+  {% block extra_js %}{% endblock %}
+
+  <!-- ===== Loading overlay ===== -->
+  <div id="loading-overlay" style="
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 43, 92, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 18px;
+  ">
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+         style="animation: spin 0.9s linear infinite;">
+      <circle cx="24" cy="24" r="20" stroke="rgba(255,255,255,0.25)" stroke-width="4"/>
+      <path d="M44 24 A20 20 0 0 0 24 4" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <span style="color:#fff; font-family:'Inter',sans-serif; font-size:15px; font-weight:600;
+                 letter-spacing:.3px;">Processando…</span>
+  </div>
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <script>
+    (function () {
+      var overlay = document.getElementById('loading-overlay');
+
+      function hideOverlay() {
+        overlay.style.display = 'none';
+        document.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(function (btn) {
+          btn.disabled = false;
+        });
+      }
+
+      document.querySelectorAll('form').forEach(function (form) {
+        var method = (form.getAttribute('method') || 'get').toLowerCase();
+        if (method !== 'post') return;
+        form.addEventListener('submit', function () {
+          overlay.style.display = 'flex';
+          form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(function (btn) {
+            btn.disabled = true;
+          });
+        });
+      });
+
+      /* Se o foco voltar para a janela com o overlay visível,
+         significa que foi um download (a página não navegou). */
+      window.addEventListener('focus', function () {
+        if (overlay.style.display === 'flex') {
+          setTimeout(hideOverlay, 500);
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    const _nav = document.getElementById('main-navbar');
+    window.addEventListener('scroll', () => {
+      _nav.classList.toggle('is-scrolled', window.scrollY > 6);
+    }, { passive: true });
+
+    (function () {
+      const cur = window.location.pathname;
+      document.querySelectorAll('.navbar-links a').forEach(a => {
+        try {
+          const lp = new URL(a.href).pathname;
+          const isHome = lp === '/';
+          if (isHome ? cur === '/' : cur.startsWith(lp)) {
+            a.classList.add('active');
+          }
+        } catch (_) {}
+      });
+    })();
+  </script>
+
+  <!-- ===== Máscaras de input (moeda + telefone) ===== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Máscara monetária BRL: 50000 → 500,00 → 5.000,00
+      document.querySelectorAll('input.moeda').forEach(function (el) {
+        el.addEventListener('input', function () {
+          var v = el.value.replace(/\D/g, '');
+          if (!v) { el.value = ''; return; }
+          v = (parseInt(v, 10) / 100).toFixed(2);
+          v = v.replace('.', ',');
+          v = v.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+          el.value = v;
+        });
+      });
+
+      // Máscara telefone: 21968780321 → (21) 96878-0321
+      document.querySelectorAll('input.telefone').forEach(function (el) {
+        el.addEventListener('input', function () {
+          var v = el.value.replace(/\D/g, '').slice(0, 11);
+          if (v.length > 6) {
+            v = '(' + v.slice(0,2) + ') ' + v.slice(2,7) + '-' + v.slice(7);
+          } else if (v.length > 2) {
+            v = '(' + v.slice(0,2) + ') ' + v.slice(2);
+          } else if (v.length > 0) {
+            v = '(' + v;
+          }
+          el.value = v;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

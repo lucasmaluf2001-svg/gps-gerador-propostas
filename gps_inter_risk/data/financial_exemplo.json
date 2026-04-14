@@ -1,0 +1,120 @@
+{
+  "inter_risk": {
+    "D&O": [
+      {
+        "Seguradora": "SEGURADORA ALPHA",
+        "Emails": [
+          "propostas@seguradoraalpha.com.br",
+          "ana.santos@seguradoraalpha.com.br",
+          "carlos.oliveira@seguradoraalpha.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA BETA",
+        "Emails": [
+          "cotacao@seguradorabeta.com.br",
+          "fernanda.lima@seguradorabeta.com.br",
+          "linhas.financeiras@seguradorabeta.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA GAMMA",
+        "Emails": [
+          "ricardo.mendes@seguradoragamma.com.br",
+          "patricia.costa@seguradoragamma.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA DELTA",
+        "Emails": [
+          "financiallines@seguradoradelta.com.br",
+          "marcos.pereira@seguradoradelta.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA EPSILON",
+        "Emails": [
+          "juliana.ferreira@seguradoraepsilon.com.br",
+          "rafael.souza@seguradoraepsilon.com.br",
+          "cotacao.do@seguradoraepsilon.com.br"
+        ]
+      }
+    ],
+    "E&O": [
+      {
+        "Seguradora": "SEGURADORA ALPHA",
+        "Emails": [
+          "propostas@seguradoraalpha.com.br",
+          "carlos.oliveira@seguradoraalpha.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA BETA",
+        "Emails": [
+          "cotacao@seguradorabeta.com.br",
+          "fernanda.lima@seguradorabeta.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA GAMMA",
+        "Emails": [
+          "ricardo.mendes@seguradoragamma.com.br"
+        ]
+      }
+    ],
+    "CYBER": [
+      {
+        "Seguradora": "SEGURADORA ALPHA",
+        "Emails": [
+          "cyber@seguradoraalpha.com.br",
+          "lucas.martins@seguradoraalpha.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA DELTA",
+        "Emails": [
+          "cyber.cotacao@seguradoradelta.com.br",
+          "bruna.almeida@seguradoradelta.com.br"
+        ]
+      }
+    ],
+    "GARANTIA": [
+      {
+        "Seguradora": "SEGURADORA ALPHA",
+        "Emails": [
+          "garantia@seguradoraalpha.com.br",
+          "pedro.silva@seguradoraalpha.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA BETA",
+        "Emails": [
+          "garantia@seguradorabeta.com.br",
+          "camila.rodrigues@seguradorabeta.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA EPSILON",
+        "Emails": [
+          "garantia.tradicional@seguradoraepsilon.com.br",
+          "thiago.nascimento@seguradoraepsilon.com.br"
+        ]
+      }
+    ]
+  },
+  "camed": [
+    {
+      "Seguradora": "SEGURADORA GAMMA",
+      "Emails": [
+        "roberto.dias@seguradoragamma.com.br"
+      ]
+    },
+    {
+      "Seguradora": "SEGURADORA DELTA",
+      "Emails": [
+        "mariana.costa@seguradoradelta.com.br",
+        "atendimento@seguradoradelta.com.br"
+      ]
+    }
+  ]
+}

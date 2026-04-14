@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}
+Envio de E-mails de Cotação Aviation Resseguros
+{% endblock %}
+
+{% block extra_head %}
+
+<style>
+form.form-page{
+    width:min(980px,100%);
+    background:var(--surface);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:clamp(20px,4vw,36px);
+    animation:fadeIn .35s ease-out;
+    border:1px solid var(--border);
+  }
+h2{
+    font-size:17px;
+    font-weight:600;
+    color:var(--brand-mid);
+    margin:0 0 10px;
+  }
+
+  .messages{ color:var(--danger); margin:6px 0 14px }
+  .messages li{ font-weight:600 }
+.layout{
+    display:grid;
+    grid-template-columns: 2fr 1fr;
+    gap:24px;
+  }
+  .card{
+    background:#f8fafd;
+    border-radius:var(--radius);
+    padding:18px;
+    border:1px solid var(--border);
+  }
+
+  .page-center{
+    min-height: calc(100vh - 56px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4vw 20px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-center">
+  <form method="post" enctype="multipart/form-data" class="form-page">
+  <h1>Envio de E-mails de Cotação Aviation Resseguros</h1>
+
+  <div class="layout">
+    <section class="card main">
+      <div class="row2">
+        <div>
+          <label for="cc_padrao">Cc (opcional)</label>
+          <input type="text" id="cc_padrao" name="cc_padrao"
+                 value="" />
+          <p class="hint">Você pode alterar ou incluir outros e-mails em cópia, separados por ponto e vírgula.</p>
+        </div>
+      </div>
+
+      <div>
+        <label for="rascunho">Rascunho do e-mail (Outlook .oft ou .msg)</label>
+        <input type="file" name="rascunho" id="rascunho" accept=".oft,.msg" required>
+        <p class="hint">
+          Use um rascunho já preenchido com todas as informações (segurado, valores, texto etc.).
+          O sistema vai duplicar esse rascunho para cada seguradora selecionada.
+        </p>
+      </div>
+
+      <div>
+        <label for="anexos">Arquivos adicionais (opcional, múltiplos)</label>
+        <input type="file" id="anexos" name="anexos" multiple />
+        <p class="hint">
+          Se necessário, envie anexos adicionais (questionário, apólice anterior, etc.).
+          Eles serão anexados a todos os e-mails gerados.
+        </p>
+      </div>
+    </section>
+
+    <aside class="card side">
+      <h2>Selecione seguradoras</h2>
+      <label class="inline">
+        <input type="checkbox" id="enviar_todas" name="enviar_todas" {{ 'checked' if enviar_todas }}>
+        Enviar para TODAS as seguradoras deste contexto
+      </label>
+      <div id="lista-seguradoras" class="checklist"></div>
+      <p class="hint">Se marcar “Enviar para TODAS”, a seleção acima é ignorada.</p>
+    </aside>
+  </div>
+
+  <div class="actions">
+    <input type="submit" value="Gerar e-mails" />
+    <button type="reset">Limpar</button>
+    <button type="button" onclick="window.location.href='{{ url_for('email_aviation_resseguros.envio_email_aviation_resseguros_por_rascunho') }}'">
+      Recarregar
+    </button>
+  </div>
+
+  <input type="hidden" id="seguradoras_escolhidas" name="seguradoras_escolhidas"
+         value="{{ '|'.join(seguradoras_escolhidas or []) }}">
+  </form>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function carregarSeguradoras() {
+  const box = document.getElementById('lista-seguradoras');
+  const enviarTodasEl = document.getElementById('enviar_todas');
+  box.innerHTML = '<div class="hint">Carregando seguradoras…</div>';
+
+  try {
+    const resp = await fetch('/seguradoras_aviation_resseguros');
+    if (!resp.ok) throw new Error('Falha ao carregar seguradoras');
+    const data = await resp.json();
+
+    box.innerHTML = '';
+    (data.seguradoras || []).forEach((nome) => {
+      const id = 'seg_' + String(nome).replace(/\W+/g,'_');
+      const wrap = document.createElement('div');
+      wrap.className = 'item';
+
+      const input = document.createElement('input');
+      input.className = 'seg-check';
+      input.type = 'checkbox';
+      input.id = id;
+      input.value = nome;
+
+      const label = document.createElement('label');
+      label.setAttribute('for', id);
+      label.textContent = nome;
+
+      wrap.appendChild(input);
+      wrap.appendChild(label);
+      box.appendChild(wrap);
+    });
+
+    if (!box.children.length) {
+      enviarTodasEl.checked = false;
+      box.innerHTML = '<div class="hint">Nenhuma seguradora encontrada.</div>';
+      return;
+    }
+
+    const pre = (document.getElementById('seguradoras_escolhidas').value || '')
+      .split('|').map(s => s.toUpperCase()).filter(Boolean);
+
+    if (enviarTodasEl.checked) {
+      box.querySelectorAll('.seg-check').forEach(cb => cb.checked = true);
+    } else if (pre.length) {
+      box.querySelectorAll('.seg-check').forEach(cb => {
+        if (pre.includes(cb.value.toUpperCase())) cb.checked = true;
+      });
+    }
+
+    function syncEnviarTodas() {
+      const checks = [...box.querySelectorAll('.seg-check')];
+      const allChecked = checks.length > 0 && checks.every(cb => cb.checked);
+      enviarTodasEl.checked = allChecked;
+    }
+
+    box.addEventListener('change', (e) => {
+      if (e.target.classList.contains('seg-check')) {
+        syncEnviarTodas();
+      }
+    });
+
+    syncEnviarTodas();
+
+  } catch (e) {
+    console.error(e);
+    document.getElementById('enviar_todas').checked = false;
+    box.innerHTML = '<div class="hint">Erro ao carregar seguradoras.</div>';
+  }
+}
+
+window.addEventListener('DOMContentLoaded', carregarSeguradoras);
+
+document.getElementById('enviar_todas').addEventListener('change', function() {
+  const marcar = this.checked;
+  document.querySelectorAll('.seg-check').forEach(cb => { cb.checked = marcar; });
+});
+
+document.querySelector('form').addEventListener('submit', function() {
+  const enviarTodasEl = document.getElementById('enviar_todas');
+  const checks = [...document.querySelectorAll('.seg-check')];
+  const selecionadas = checks.filter(cb => cb.checked).map(cb => cb.value);
+
+  enviarTodasEl.checked = checks.length > 0 && checks.every(cb => cb.checked);
+  document.getElementById('seguradoras_escolhidas').value = selecionadas.join('|');
+});
+</script>
+{% endblock %}

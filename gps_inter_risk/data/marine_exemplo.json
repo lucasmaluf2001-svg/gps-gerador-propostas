@@ -1,0 +1,30 @@
+[
+  {
+    "Seguradora": "SEGURADORA ALPHA",
+    "Emails": [
+      "marine@seguradoraalpha.com.br",
+      "tatiana.mendes@seguradoraalpha.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA BETA",
+    "Emails": [
+      "afonso.martins@seguradorabeta.com.br",
+      "bianca.oliveira@seguradorabeta.com.br",
+      "diego.ferreira@seguradorabeta.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA GAMMA",
+    "Emails": [
+      "maritimos@seguradoragamma.com.br",
+      "paula.nascimento@seguradoragamma.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA DELTA",
+    "Emails": [
+      "negocios.marine@seguradoradelta.com.br"
+    ]
+  }
+]

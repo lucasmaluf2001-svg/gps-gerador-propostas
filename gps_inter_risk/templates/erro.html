@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Erro · GPS{% endblock %}
+
+{% block content %}
+<div style="
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f4f9;
+  padding: 24px;
+">
+  <div style="
+    background: #fff;
+    border: 1px solid #dde6f0;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,43,92,.08);
+    padding: 40px 36px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+  ">
+    <div style="
+      width: 56px; height: 56px;
+      background: rgba(176,0,32,.08);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    ">
+      <i class="fa-solid fa-triangle-exclamation" style="font-size:22px;color:#b00020;"></i>
+    </div>
+
+    <h1 style="margin:0 0 8px;font-size:20px;font-weight:700;color:#002b5c;">
+      Algo deu errado
+    </h1>
+    <p style="margin:0 0 20px;font-size:14px;color:#5a7291;line-height:1.6;">
+      Ocorreu um erro inesperado. Se o problema persistir, contate o administrador.
+    </p>
+
+    {% if mensagem %}
+    <pre style="
+      text-align:left;
+      background:#f8f9fb;
+      border:1px solid #dde6f0;
+      border-radius:8px;
+      padding:12px 14px;
+      font-size:12px;
+      color:#3d5a7a;
+      white-space:pre-wrap;
+      word-break:break-word;
+      margin-bottom:24px;
+    ">{{ mensagem }}</pre>
+    {% endif %}
+
+    <a href="{{ url_for('main.pagina_inicial') }}" style="
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:9px 20px;
+      background:#002b5c;
+      color:#fff;
+      text-decoration:none;
+      border-radius:9px;
+      font-size:13px;
+      font-weight:600;
+    ">
+      <i class="fa-solid fa-house"></i> Voltar para o início
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Gerador de Propostas{% endblock %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f0f4f9;
+    --card-bg:#ffffff;
+    --primary:#002b5c;
+    --primary-600:#013570;
+    --success:#128a3c;
+    --text:#0f1f33;
+    --ring:#9bd4f4;
+    --radius:14px;
+    --shadow:0 2px 12px rgba(0,43,92,.08);
+  }
+  *{ box-sizing:border-box }
+
+  body{
+    margin:0;
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    color:var(--text);
+    background: var(--bg);
+  }
+
+  .outer{
+    min-height: calc(100vh - 56px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:4vw 20px;
+  }
+
+  .wrapper{
+    width:min(880px,100%);
+    background:var(--card-bg);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:clamp(22px,4vw,36px);
+    animation:fadeIn .35s ease-out;
+    border:1px solid #dde6f0;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    text-align:center;
+  }
+
+  .mensagem{
+    font-size: clamp(18px, 2.4vw, 22px);
+    font-weight:700;
+    color: var(--success);
+  }
+
+  .arquivo{
+    font-size:14px;
+    color:#5a7291;
+  }
+
+  .botao{
+    padding:13px 22px;
+    font-size:16px;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(180deg,var(--primary),var(--primary-600));
+    border:0;
+    border-radius:12px;
+    cursor:pointer;
+    letter-spacing:.2px;
+    transition:transform .04s ease, filter .2s ease, box-shadow .2s ease;
+    box-shadow:0 6px 16px rgba(0,43,92,.22);
+  }
+  .botao:hover{ filter:brightness(1.03) }
+  .botao:active{ transform: translateY(1px) }
+
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(6px) }
+    to{ opacity:1; transform:translateY(0) }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="outer">
+  <div class="wrapper">
+    <div class="mensagem">{{ status }}</div>
+    {% if file %}
+      <div class="arquivo">Arquivo gerado em:<br><strong>{{ file }}</strong></div>
+      <button id="copy-btn" onclick="
+        var btn = document.getElementById('copy-btn');
+        navigator.clipboard.writeText('{{ file }}').then(function() {
+          btn.innerHTML = '<i class=\'fa-solid fa-check\'></i> Copiado!';
+          setTimeout(function() { btn.innerHTML = '<i class=\'fa-solid fa-copy\'></i> Copiar caminho'; }, 2000);
+        });
+      " style="
+        display:inline-flex;align-items:center;gap:7px;
+        padding:8px 16px;border:1px solid #dde6f0;border-radius:9px;
+        background:#f0f4f9;color:#5a7291;font-size:13px;font-weight:600;
+        font-family:inherit;cursor:pointer;margin-top:4px;
+        transition:background .15s,color .15s;
+      " onmouseover="this.style.background='#e4edf8';this.style.color='#002b5c'"
+         onmouseout="this.style.background='#f0f4f9';this.style.color='#5a7291'">
+        <i class="fa-solid fa-copy"></i> Copiar caminho
+      </button>
+    {% endif %}
+
+    <button class="botao" onclick="location.href='{{ url_for('main.pagina_inicial') }}'">
+      Voltar ao início
+    </button>
+  </div>
+</div>
+{% endblock %}

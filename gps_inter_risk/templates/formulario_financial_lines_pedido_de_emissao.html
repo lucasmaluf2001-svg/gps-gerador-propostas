@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Selecione a Seguradora (Financial Lines){% endblock %}
+
+{% block extra_head %}
+<style>
+  :root{
+    --bg:#f0f4f9;
+    --card-bg:#fff;
+    --primary:#002b5c;
+    --primary-600:#013570;
+    --text:#0f1f33;
+    --ring:#9bd4f4;
+    --radius:14px;
+    --shadow:0 2px 12px rgba(0,43,92,.08);
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+  }
+
+  .outer{
+    min-height:calc(100vh - 56px);
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:4vw 20px;
+    overflow-y:auto;
+  }
+
+  form{
+    width:min(680px,100%);
+    background:var(--card-bg);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    border:1px solid #dde6f0;
+    padding:clamp(20px,4vw,36px);
+    animation:fadeIn .35s ease-out;
+  }
+
+  h1{
+    margin:0 0 22px 0;
+    text-align:center;
+    font-weight:700;
+    color:#002b5c;
+    font-size:clamp(22px,3.2vw,28px);
+  }
+
+  label{
+    display:block;
+    font-weight:600;
+    font-size:14px;
+    color:#1e3a5f;
+    margin:12px 0 6px;
+  }
+
+  input,select{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid #dde6f0;
+    background:#fff;
+    color:#0f1f33;
+    font-size:15px;
+    transition:border-color .2s, box-shadow .2s;
+    outline:none;
+    margin-bottom:16px;
+  }
+
+  input:focus,select:focus{
+    border-color:#9bd4f4;
+    box-shadow:0 0 0 3px rgba(155,212,244,.25);
+  }
+
+  select{
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, #7e95b0 50%),
+      linear-gradient(135deg, #7e95b0 50%, transparent 50%),
+      linear-gradient(to right, transparent, transparent);
+    background-position:
+      calc(100% - 24px) calc(1.05em),
+      calc(100% - 16px) calc(1.05em),
+      100% 0;
+    background-size:8px 8px,8px 8px,2.5em 100%;
+    background-repeat:no-repeat;
+    padding-right:2.75em;
+  }
+
+  button{
+    margin-top:10px;
+    width:100%;
+    padding:13px 16px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(180deg,#002b5c,#013570);
+    color:#fff;
+    font-weight:700;
+    font-size:16px;
+    cursor:pointer;
+    letter-spacing:.2px;
+    box-shadow:0 6px 16px rgba(0,43,92,.22);
+  }
+
+  button:hover{
+    filter:brightness(.98);
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(6px)}
+    to{opacity:1; transform:translateY(0)}
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="outer">
+  <form method="post">
+    <h1>Selecione a Seguradora</h1>
+
+    <input type="hidden" name="filename" value="{{ filename }}">
+    <input type="hidden" name="ramo" value="financial_lines">
+
+    <label for="corretora">Corretora:</label>
+    <select id="corretora" name="corretora" required>
+      <option value="INTER RISK">INTER RISK</option>
+      <option value="CAMED">CAMED</option>
+    </select>
+
+    <label for="celula">Célula:</label>
+    <select id="celula" name="celula" required>
+      <option value="">Selecione...</option>
+      <option value="do">D&amp;O</option>
+      <option value="eo">E&amp;O</option>
+      <option value="cyber">CYBER</option>
+    </select>
+
+    <label for="insurer">Seguradora:</label>
+    <select id="insurer" name="insurer" required>
+      {% for ins in insurers %}
+        <option value="{{ ins }}">{{ ins }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="parcelamento">Parcelamento:</label>
+    <input id="parcelamento" type="number" min="1" step="1" name="parcelamento" required>
+
+    <label for="moeda">Moeda:</label>
+    <select id="moeda" name="moeda" required>
+      <option value="BRL">Real (R$)</option>
+      <option value="USD">Dólar (US$)</option>
+    </select>
+
+    <label for="opcao">Opção:</label>
+    <select id="opcao" name="opcao" required>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select>
+
+    <label for="comissao">Comissão:</label>
+    <input id="comissao" type="number" min="1" step="1" name="comissao" required>
+
+    <label for="limite">Limite: (O site converte sozinho para milhões)</label>
+    <input id="limite" type="number" name="limite" required>
+
+    <label for="premio_liquido">Prêmio Líquido: (Só utilize pontos e vírgulas para apontar valores decimais)</label>
+    <input id="premio_liquido" type="text" name="premio_liquido" class="moeda" required>
+
+    <button type="submit">Gerar Pedido</button>
+  </form>
+</div>
+{% endblock %}

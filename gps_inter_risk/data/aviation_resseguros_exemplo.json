@@ -1,0 +1,36 @@
+[
+  {
+    "Seguradora": "RESSEGURADORA ATLAS",
+    "Emails": [
+      "aviation@resseguradoraatlas.com.br",
+      "roberto.silva@resseguradoraatlas.com.br"
+    ]
+  },
+  {
+    "Seguradora": "RESSEGURADORA ORION",
+    "Emails": [
+      "ofertas@resseguradoraorion.com.br",
+      "claudia.santos@resseguradoraorion.com.br"
+    ]
+  },
+  {
+    "Seguradora": "RESSEGURADORA VEGA",
+    "Emails": [
+      "propostas.aero@resseguradoravega.com.br"
+    ]
+  },
+  {
+    "Seguradora": "RESSEGURADORA SIRIUS",
+    "Emails": [
+      "aviation@resseguradorasirius.com.br",
+      "marcelo.costa@resseguradorasirius.com.br",
+      "helena.souza@resseguradorasirius.com.br"
+    ]
+  },
+  {
+    "Seguradora": "RESSEGURADORA POLARIS",
+    "Emails": [
+      "ofertas.re@resseguradorapolaris.com.br"
+    ]
+  }
+]

@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}
+Pedido de Emissão
+{% endblock %}
+
+{% block extra_head %}
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:    #002b5c;
+      --brand-mid:#013570;
+      --surface:  #ffffff;
+      --bg:       #f0f4f9;
+      --border:   #dde6f0;
+      --text:     #0f1f33;
+      --radius:   14px;
+      --shadow:   0 2px 12px rgba(0,43,92,0.08);
+      --ring:     #9bd4f4;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      background: var(--bg);
+    }
+
+    .outer{
+      min-height: calc(100vh - 56px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:4vw 20px;
+    }
+
+    form{
+      width:min(680px,100%);
+      background:var(--surface);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:clamp(20px,4vw,36px);
+      animation:fadeIn .35s ease-out;
+      border:1px solid var(--border);
+    }
+
+    h1{
+      margin:0 0 22px 0;
+      text-align:center;
+      font-weight:700;
+      color:var(--brand);
+      font-size:clamp(22px,3.2vw,28px);
+    }
+
+    label{
+      display:block;
+      font-weight:600;
+      font-size:14px;
+      color:#1e3a5f;
+      margin:12px 0 6px;
+    }
+
+    input,select{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      font-size:15px;
+      transition:border-color .2s, box-shadow .2s;
+      outline:none;
+      margin-bottom:16px;
+    }
+
+    input:focus,select:focus{
+      border-color:var(--ring);
+      box-shadow:0 0 0 3px rgba(155,212,244,.25);
+    }
+
+    select{
+      appearance:none;
+      -webkit-appearance:none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #7e95b0 50%),
+        linear-gradient(135deg, #7e95b0 50%, transparent 50%),
+        linear-gradient(to right, transparent, transparent);
+      background-position:
+        calc(100% - 24px) calc(1.05em),
+        calc(100% - 16px) calc(1.05em),
+        100% 0;
+      background-size:8px 8px,8px 8px,2.5em 100%;
+      background-repeat:no-repeat;
+      padding-right:2.75em;
+    }
+
+    button{
+      margin-top:10px;
+      width:100%;
+      padding:13px 16px;
+      border:0;
+      border-radius:12px;
+      background:linear-gradient(180deg,var(--brand),var(--brand-mid));
+      color:#fff;
+      font-weight:700;
+      font-size:16px;
+      cursor:pointer;
+      letter-spacing:.2px;
+      box-shadow:0 6px 16px rgba(0,43,92,.22);
+      transition:filter .15s ease;
+    }
+    button:hover{ filter:brightness(1.06) }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(6px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="outer">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div style="padding:10px 14px;border-radius:9px;font-size:13px;margin-bottom:16px;
+                  display:flex;align-items:center;gap:9px;max-width:700px;margin-left:auto;margin-right:auto;
+                  {% if category == 'danger' %}background:rgba(176,0,32,.07);border:1px solid rgba(176,0,32,.22);color:#b00020;
+                  {% else %}background:rgba(10,102,64,.07);border:1px solid rgba(10,102,64,.22);color:#0a6640;{% endif %}">
+        <i class="fa-solid fa-{% if category == 'danger' %}triangle-exclamation{% else %}circle-check{% endif %}"></i>
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endwith %}
+  <form method="post" enctype="multipart/form-data">
+    <h1>Envie o arquivo Word da proposta</h1>
+
+    <label for="ramo">Ramo:</label>
+    <select name="ramo" required>
+      <option value="">Selecione...</option>
+      <option value="aviation">Aviation</option>
+      <option value="financial_lines">Financial Lines</option>
+    </select>
+
+    <input type="file" name="proposta_file" accept=".docx" required>
+
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+{% endblock %}

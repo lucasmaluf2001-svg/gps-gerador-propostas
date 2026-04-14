@@ -1,0 +1,449 @@
+{% extends "base.html" %}
+
+{% block title %}Criador de PPT{% endblock %}
+
+{% block extra_head %}
+<style>
+  .outer {
+    min-height: calc(100vh - 56px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    overflow-y: auto;
+  }
+
+  form {
+    width: min(720px, 100%);
+    background: var(--surface, #fff);
+    border-radius: var(--radius, 14px);
+    box-shadow: 0 2px 12px rgba(0,43,92,0.08);
+    border: 1px solid #dde6f0;
+    padding: clamp(24px, 4vw, 40px);
+    animation: fadeIn .35s ease-out;
+  }
+
+  /* ── título ── */
+  .form-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .form-header h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3.2vw, 28px);
+    color: #002b5c;
+  }
+  .form-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #5a7291;
+  }
+
+  /* ── seções ── */
+  .section-title {
+    margin: 28px 0 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5a7291;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    border-bottom: 1px solid #dde6f0;
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .section-title i {
+    font-size: 13px;
+    color: #002b5c;
+  }
+
+  /* ── inputs ── */
+  label:not(.cb-label):not(.toggle-label) {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #1e3a5f;
+    margin: 12px 0 5px;
+  }
+  input[type="text"], input[type="email"], select {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid #dde6f0;
+    background: #fff;
+    color: #0f1f33;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+    margin-bottom: 14px;
+  }
+  input:focus, select:focus {
+    border-color: #9bd4f4;
+    box-shadow: 0 0 0 3px rgba(155,212,244,.25);
+  }
+
+  /* ── row de 2 colunas ── */
+  .field-row {
+    display: flex;
+    gap: 14px;
+  }
+  .field-row > div { flex: 1; }
+
+  /* ── checkboxes grid ── */
+  .cb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .cb-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #dde6f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+    user-select: none;
+  }
+  .cb-card:hover {
+    border-color: #b8cfe8;
+    background: #f7fafd;
+  }
+  .cb-card.checked {
+    border-color: #002b5c;
+    background: rgba(0,43,92,.04);
+    box-shadow: 0 0 0 1px #002b5c;
+  }
+
+  .cb-card input[type="checkbox"] {
+    width: 16px; height: 16px; min-width: 16px;
+    margin: 0; padding: 0;
+    border: 2px solid #7e95b0;
+    border-radius: 4px;
+    background: #fff;
+    appearance: none; -webkit-appearance: none;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+    flex-shrink: 0;
+  }
+  .cb-card input[type="checkbox"]:checked {
+    background: #002b5c;
+    border-color: #002b5c;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 10 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l3 3 5-6' stroke='%23fff' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 10px 8px;
+  }
+
+  .cb-icon {
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    background: rgba(0,43,92,.06);
+    color: #002b5c;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: background .15s, color .15s;
+  }
+  .cb-card.checked .cb-icon {
+    background: #002b5c;
+    color: #fff;
+  }
+
+  .cb-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e3a5f;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+
+  /* ── toggle selecionar todos ── */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .toggle-btn {
+    font-size: 12px;
+    font-weight: 600;
+    color: #002b5c;
+    cursor: pointer;
+    background: none;
+    border: 1px solid #dde6f0;
+    border-radius: 8px;
+    padding: 5px 12px;
+    transition: background .15s;
+    width: auto;
+    margin: 0;
+  }
+  .toggle-btn:hover {
+    background: #eef4fb;
+  }
+
+  /* ── botão submit ── */
+  .btn-submit {
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #002b5c, #013570);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: .2px;
+    box-shadow: 0 6px 16px rgba(0,43,92,.22);
+    transition: transform .04s ease, filter .2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-submit:hover { filter: brightness(1.05); }
+  .btn-submit:active { transform: translateY(1px); }
+  .btn-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    filter: none;
+  }
+
+  /* ── alerta inline ── */
+  .alert-inline {
+    display: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+    animation: fadeIn .2s ease;
+  }
+  .alert-inline.error {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+  }
+
+  /* ── responsive ── */
+  @media (max-width: 540px) {
+    .cb-grid { grid-template-columns: 1fr; }
+    .field-row { flex-direction: column; gap: 0; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="outer">
+  <form method="post" id="pptForm">
+
+    <div class="form-header">
+      <h1>Criador de PPT</h1>
+      <p>Monte apresentações personalizadas selecionando os módulos desejados.</p>
+    </div>
+
+    <!-- ═══ Configuração ═══ -->
+    <div class="section-title">
+      <i class="fa-solid fa-gear"></i> Configuração
+    </div>
+
+    <div class="field-row">
+      <div>
+        <label for="idioma">Idioma</label>
+        <select id="idioma" name="idioma" required>
+          <option value="">Selecione...</option>
+          <option value="portugues">Portugues</option>
+          <option value="ingles">Ingles</option>
+        </select>
+      </div>
+      <div>
+        <label for="celula">Celula</label>
+        <select id="celula" name="celula" required>
+          <option value="">Selecione...</option>
+          <option value="aviation">Aviation</option>
+          <option value="fin_lines">Financial Lines</option>
+          <option value="p&c">P&C</option>
+          <option value="beneficios">Beneficios</option>
+          <option value="marine">Marine</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div>
+        <label for="institucional">Institucional</label>
+        <select id="institucional" name="institucional" required>
+          <option value="">Selecione...</option>
+          <option value="institucional_curto">Curto</option>
+          <option value="institucional_completo">Completo</option>
+        </select>
+      </div>
+      <div>
+        <label for="proposta_interface">N da Proposta</label>
+        <input type="text" id="proposta_interface" name="proposta_interface" placeholder="Ex.: 12345" required>
+      </div>
+    </div>
+
+    <label for="email_usuario">E-mail para envio</label>
+    <input type="email" id="email_usuario" name="email_usuario" placeholder="nome@empresa.com.br" required>
+
+    <!-- ═══ Módulos ═══ -->
+    <div class="section-title">
+      <i class="fa-solid fa-puzzle-piece"></i> Modulos da Apresentacao
+    </div>
+
+    <div class="toggle-row">
+      <span style="font-size:12px; color:#5a7291;">Selecione os slides que deseja incluir</span>
+      <button type="button" class="toggle-btn" id="toggleAll">Selecionar Todos</button>
+    </div>
+
+    <div class="cb-grid" id="cbGrid">
+
+      <label class="cb-card" for="capa">
+        <input type="checkbox" id="capa" name="itens[]" value="capa">
+        <span class="cb-icon"><i class="fa-solid fa-image"></i></span>
+        <span class="cb-label">Capa</span>
+      </label>
+
+      <label class="cb-card" for="ramos">
+        <input type="checkbox" id="ramos" name="itens[]" value="ramos">
+        <span class="cb-icon"><i class="fa-solid fa-sitemap"></i></span>
+        <span class="cb-label">Ramos</span>
+      </label>
+
+      <label class="cb-card" for="visao_specialty">
+        <input type="checkbox" id="visao_specialty" name="itens[]" value="visao_specialty">
+        <span class="cb-icon"><i class="fa-solid fa-eye"></i></span>
+        <span class="cb-label">Visao Specialty</span>
+      </label>
+
+      <label class="cb-card" for="escopo_servicos">
+        <input type="checkbox" id="escopo_servicos" name="itens[]" value="escopo_servicos">
+        <span class="cb-icon"><i class="fa-solid fa-list-check"></i></span>
+        <span class="cb-label">Escopo de Servicos</span>
+      </label>
+
+      <label class="cb-card" for="gestao_sinistros">
+        <input type="checkbox" id="gestao_sinistros" name="itens[]" value="gestao_sinistros">
+        <span class="cb-icon"><i class="fa-solid fa-shield-halved"></i></span>
+        <span class="cb-label">Gestao de Sinistros</span>
+      </label>
+
+      <label class="cb-card" for="equipe_dedicada">
+        <input type="checkbox" id="equipe_dedicada" name="itens[]" value="equipe_dedicada">
+        <span class="cb-icon"><i class="fa-solid fa-users"></i></span>
+        <span class="cb-label">Equipe Dedicada</span>
+      </label>
+
+      <label class="cb-card" for="maiores_clientes">
+        <input type="checkbox" id="maiores_clientes" name="itens[]" value="maiores_clientes">
+        <span class="cb-icon"><i class="fa-solid fa-building"></i></span>
+        <span class="cb-label">Maiores Clientes</span>
+      </label>
+
+      <label class="cb-card" for="cases_clientes">
+        <input type="checkbox" id="cases_clientes" name="itens[]" value="cases_clientes">
+        <span class="cb-icon"><i class="fa-solid fa-briefcase"></i></span>
+        <span class="cb-label">Cases de Clientes</span>
+      </label>
+
+      <label class="cb-card" for="proposta_valor">
+        <input type="checkbox" id="proposta_valor" name="itens[]" value="proposta_valor">
+        <span class="cb-icon"><i class="fa-solid fa-gem"></i></span>
+        <span class="cb-label">Proposta de Valor</span>
+      </label>
+
+      <label class="cb-card" for="plataformas">
+        <input type="checkbox" id="plataformas" name="itens[]" value="plataformas">
+        <span class="cb-icon"><i class="fa-solid fa-desktop"></i></span>
+        <span class="cb-label">Plataformas e Sistemas</span>
+      </label>
+
+      <label class="cb-card" for="credenciais">
+        <input type="checkbox" id="credenciais" name="itens[]" value="credenciais">
+        <span class="cb-icon"><i class="fa-solid fa-award"></i></span>
+        <span class="cb-label">Credenciais</span>
+      </label>
+
+      <label class="cb-card" for="proposta_comercial">
+        <input type="checkbox" id="proposta_comercial" name="itens[]" value="proposta_comercial">
+        <span class="cb-icon"><i class="fa-solid fa-file-contract"></i></span>
+        <span class="cb-label">Proposta Tecnica</span>
+      </label>
+
+      <label class="cb-card" for="consideracoes_finais">
+        <input type="checkbox" id="consideracoes_finais" name="itens[]" value="consideracoes_finais">
+        <span class="cb-icon"><i class="fa-solid fa-flag-checkered"></i></span>
+        <span class="cb-label">Consideracoes Finais</span>
+      </label>
+
+    </div>
+
+    <div class="alert-inline error" id="alertItens">Selecione ao menos um modulo para a apresentacao.</div>
+
+    <button type="submit" class="btn-submit" id="btnSubmit">
+      <i class="fa-solid fa-file-powerpoint"></i>
+      Gerar Apresentacao
+    </button>
+
+  </form>
+</div>
+
+<script>
+(function () {
+  var grid = document.getElementById('cbGrid');
+  var boxes = grid.querySelectorAll('input[type="checkbox"]');
+  var toggleBtn = document.getElementById('toggleAll');
+  var alert = document.getElementById('alertItens');
+  var form = document.getElementById('pptForm');
+
+  // Toggle visual do card ao mudar checkbox
+  boxes.forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      cb.closest('.cb-card').classList.toggle('checked', cb.checked);
+      alert.style.display = 'none';
+      updateToggleLabel();
+    });
+  });
+
+  // Selecionar todos / nenhum
+  toggleBtn.addEventListener('click', function () {
+    var allChecked = Array.from(boxes).every(function (b) { return b.checked; });
+    boxes.forEach(function (cb) {
+      cb.checked = !allChecked;
+      cb.closest('.cb-card').classList.toggle('checked', cb.checked);
+    });
+    alert.style.display = 'none';
+    updateToggleLabel();
+  });
+
+  function updateToggleLabel() {
+    var allChecked = Array.from(boxes).every(function (b) { return b.checked; });
+    toggleBtn.textContent = allChecked ? 'Desmarcar Todos' : 'Selecionar Todos';
+  }
+
+  // Validacao: ao menos 1 item
+  form.addEventListener('submit', function (e) {
+    var checked = grid.querySelectorAll('input[type="checkbox"]:checked');
+    if (checked.length === 0) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      alert.style.display = 'block';
+      grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+})();
+</script>
+{% endblock %}

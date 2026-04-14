@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block title %}
+Gerador de Propostas
+{% endblock %}
+
+{% block extra_head %}
+
+<style>
+.gerador-outer{
+    min-height: calc(100vh - 56px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  form{
+    width: min(600px, 100%);
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: clamp(24px, 4vw, 40px);
+    animation: fadeIn .35s ease-out;
+  }
+h2{
+    margin: 24px 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .error-msg{
+    background: #fff5f5;
+    border: 1px solid #fcc;
+    color: var(--danger);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+input,
+select{
+    background-image:
+      linear-gradient(45deg, transparent 50%, #7e95b0 50%),
+      linear-gradient(135deg, #7e95b0 50%, transparent 50%),
+      linear-gradient(to right, transparent, transparent);
+    background-position:
+      calc(100% - 24px) calc(1.05em),
+      calc(100% - 16px) calc(1.05em),
+      100% 0;
+    background-size: 8px 8px, 8px 8px, 2.5em 100%;
+    background-repeat: no-repeat;
+    padding-right: 2.75em;
+  }
+input:hover, select:hover{ border-color: var(--ring) }
+
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0 }
+  input[type=number]{ -moz-appearance:textfield }
+
+  input[type=file]{
+    padding: 10px 14px;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  button{
+    margin-top: 20px;
+    width: 100%;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--brand), var(--brand-mid));
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: .2px;
+    transition: transform .04s ease, filter .2s ease, box-shadow .2s ease;
+    box-shadow: 0 6px 16px rgba(0,43,92,.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  button:hover{ filter: brightness(1.05) }
+  button:active{ transform: translateY(1px) }
+
+  #upload-av, #campo-cliente, #campo-utilizacao,
+  #campo-num-limites, #campo-limites, #campo-parcelamento, #campo-defesa{
+    animation: slideDown .22s ease-out;
+  }
+
+  @media (max-width: 520px){
+    form{ border-radius: 12px }
+  }
+  @keyframes slideDown{
+    from{ opacity:0; transform:translateY(-4px) }
+    to{   opacity:1; transform:translateY(0) }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="gerador-outer">
+  <form method="post" enctype="multipart/form-data">
+    <!-- Stepper: 2 etapas para Aviation/Financial, 4 para RE (dinâmico via JS) -->
+    <div id="stepper-default" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;font-size:13px;font-weight:600;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;">1</span>
+      <span style="color:var(--brand);">Configuração</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">2</span>
+      <span style="color:var(--muted);">Prêmios Líquidos</span>
+    </div>
+    <div id="stepper-re" style="display:none;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;font-size:13px;font-weight:600;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;">1</span>
+      <span style="color:var(--brand);">Configuração</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">2</span>
+      <span style="color:var(--muted);">Info. Segurado</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">3</span>
+      <span style="color:var(--muted);">Info. Seguro</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">4</span>
+      <span style="color:var(--muted);">Prêmios</span>
+    </div>
+
+    <h1>Formulário para Gerar Documento</h1>
+
+    {% if error_msg %}
+      <div class="error-msg">{{ error_msg }}</div>
+    {% endif %}
+
+    <h2>Tipo de Proposta</h2>
+
+    <label for="categoria">Categoria</label>
+    <select name="categoria" id="categoria" required>
+      <option value="">— Selecione —</option>
+      <option value="aviation"          {% if session.get('categoria') == 'aviation'          %}selected{% endif %}>Aviation</option>
+      <option value="financial"         {% if session.get('categoria') == 'financial'         %}selected{% endif %}>Financial Lines</option>
+      <option value="ramos_elementares" {% if session.get('categoria') == 'ramos_elementares' %}selected{% endif %}>Ramos Elementares</option>
+    </select>
+
+    <div id="upload-av" style="display:none;">
+      <label for="arquivo_base_proposta_aviation">Arquivo base (Excel ou Word)</label>
+      <input type="file" name="arquivo_base_proposta_aviation" id="arquivo_base_proposta_aviation" accept=".docx,.xls,.xlsx">
+    </div>
+
+    <div id="campo-utilizacao" style="display:none;">
+      <label for="utilizacao">Utilização da Aeronave</label>
+      <select name="utilizacao" id="utilizacao">
+        <option value="">— Selecione —</option>
+        <option>Privada - TPP</option>
+        <option>Táxi Aéreo - TPX</option>
+        <option>Pulverização Agrícola e Combate Incêndio</option>
+        <option>Pulverização Agrícola</option>
+        <option>Instrução</option>
+        <option>Administração Pública</option>
+        <option>Serviço Especializado - SAE</option>
+      </select>
+    </div>
+
+    <div id="campo-cliente" style="display:none;">
+      <label for="cliente">Nome do Cliente</label>
+      <input type="text" name="cliente" id="cliente" placeholder="Ex.: Inter Risk Services">
+
+      <label for="cnpj">CNPJ</label>
+      <input type="text" name="cnpj" id="cnpj" placeholder="XX.XXX.XXX/XXXX-XX">
+    </div>
+
+    <label for="corretora">Corretora</label>
+    <select name="corretora" id="corretora" required>
+      <option value="1">INTER RISK</option>
+      <option value="2">CAMED</option>
+    </select>
+
+    <label for="ramo">Ramo</label>
+    <select name="ramo" id="ramo" required>
+      <option value="">— Primeiro selecione a categoria —</option>
+    </select>
+
+    <h2>Seguradoras</h2>
+
+    <label for="num_seguradoras">Número de Seguradoras</label>
+    <input type="number" name="num_seguradoras" id="num_seguradoras" min="1" required>
+
+    <label for="seguradoras">Seguradoras (separadas por vírgula)</label>
+    <input type="text" name="seguradoras" id="seguradoras" placeholder="AIG,CHUBB,STARR" required>
+
+    <div id="campo-num-limites" style="display:none;">
+      <label for="num_limites">Número de Limites</label>
+      <input type="number" name="num_limites" id="num_limites" min="1">
+    </div>
+
+    <div id="campo-limites" style="display:none;">
+      <label for="limites">Valor dos Limites (separados por vírgula)</label>
+      <input type="text" name="limites" id="limites" placeholder="5,10,15">
+    </div>
+
+    <div id="campo-defesa" style="display:none;">
+      <label for="defesa">Custos de Defesa (%)</label>
+      <input type="number" name="defesa" id="defesa" min="1" placeholder="60">
+    </div>
+
+    <div id="campo-parcelamento" style="display:none;">
+      <label for="parcelamento">Parcelamento</label>
+      <input type="number" name="parcelamento" id="parcelamento" min="1">
+    </div>
+
+    <h2>Configurações Gerais</h2>
+
+    <label for="moeda">Moeda</label>
+    <select name="moeda" id="moeda" required>
+      <option value="BRL">Real (R$)</option>
+      <option value="USD">Dólar (US$)</option>
+    </select>
+
+    <button type="submit">
+      <i class="fa-solid fa-arrow-right"></i>
+      Próximo
+    </button>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    // Ramos disponíveis por categoria
+    const ramosPorCategoria = {
+      aviation: [
+        { value: '4', text: 'Casco' },
+        { value: '5', text: 'Casco - BMC' },
+        { value: '6', text: 'Casco - SDB' },
+        { value: '7', text: 'Aviation - Resseguro' },
+      ],
+      financial: [
+        { value: '1', text: 'D&O' },
+        { value: '2', text: 'E&O' },
+        { value: '3', text: 'Cyber' },
+      ],
+      ramos_elementares: [
+        {value: '8', text: 'Riscos Patrimoniais'}
+      ]
+    };
+
+    // Referências aos elementos do DOM
+    const selCat    = document.getElementById('categoria');
+    const selRamo   = document.getElementById('ramo');
+
+    const divUpload = document.getElementById('upload-av');
+    const inpUpload = document.getElementById('arquivo_base_proposta_aviation');
+
+    const divUtil   = document.getElementById('campo-utilizacao');
+    const inpUtil   = document.getElementById('utilizacao');
+
+    const divCliente = document.getElementById('campo-cliente');
+    const inpCliente = document.getElementById('cliente');
+    const inpCnpj    = document.getElementById('cnpj');
+
+    const divNumLim = document.getElementById('campo-num-limites');
+    const inpNumLim = document.getElementById('num_limites');
+
+    const divLim = document.getElementById('campo-limites');
+    const inpLim = document.getElementById('limites');
+
+    const divDef = document.getElementById('campo-defesa');
+    const inpDef = document.getElementById('defesa');
+
+    const divParc = document.getElementById('campo-parcelamento');
+    const inpParc = document.getElementById('parcelamento');
+
+    const stepDefault = document.getElementById('stepper-default');
+    const stepRe      = document.getElementById('stepper-re');
+
+    /**
+     * Mostra ou esconde um bloco de campo.
+     */
+    function toggleField(div, inputs, show) {
+      div.style.display = show ? 'block' : 'none';
+      inputs.forEach(inp => {
+        inp.required = show;
+        if (!show) inp.value = '';
+      });
+    }
+
+    selCat.addEventListener('change', function () {
+      const categoria = this.value;
+      const isAviation  = categoria === 'aviation';
+      const isFinancial = categoria === 'financial';
+      const isRamos     = categoria === 'ramos_elementares';
+
+      // Stepper dinâmico
+      stepDefault.style.display = isRamos ? 'none' : 'flex';
+      stepRe.style.display      = isRamos ? 'flex' : 'none';
+
+      // Atualiza as opções de ramo conforme a categoria escolhida
+      selRamo.innerHTML = '<option value="">— Selecione o ramo —</option>';
+      (ramosPorCategoria[categoria] || []).forEach(o => selRamo.add(new Option(o.text, o.value)));
+
+      // Campos exclusivos de Aviation
+      toggleField(divUpload, [inpUpload], isAviation);
+      toggleField(divUtil,   [inpUtil],   isAviation);
+
+      // Campos exclusivos de Financial Lines (cliente/cnpj coletados aqui apenas para FL)
+      toggleField(divCliente, [inpCliente, inpCnpj], isFinancial);
+      toggleField(divNumLim, [inpNumLim],            isFinancial);
+      toggleField(divLim,    [inpLim],               isFinancial);
+      toggleField(divDef,    [inpDef],               isFinancial);
+      toggleField(divParc,   [inpParc],              isFinancial);
+    });
+
+    // Dispara a lógica de exibição ao carregar a página
+    selCat.dispatchEvent(new Event('change'));
+  </script>
+{% endblock %}

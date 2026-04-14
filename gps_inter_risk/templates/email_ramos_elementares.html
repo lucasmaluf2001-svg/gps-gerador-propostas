@@ -1,0 +1,495 @@
+{% extends "base.html" %}
+
+{% block title %}Envio de E-mails - Cotações{% endblock %}
+
+{% block extra_head %}
+<style>
+.dropzone{
+    border:2px dashed var(--border);
+    border-radius:12px;
+    background:#f8fafd;
+    padding:14px;
+    transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  .dropzone.is-dragover{
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px rgba(155,212,244,.20);
+    background:#eef6fd;
+  }
+
+  .dz-top{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+
+  .dz-title{
+    font-weight:700;
+    color:#1e3a5f;
+    font-size:14px;
+  }
+
+  .dz-actions{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+
+  .dz-btn{
+    width:auto !important;
+    padding:10px 12px !important;
+    border-radius:10px !important;
+    font-size:14px !important;
+    box-shadow:0 4px 10px rgba(0,43,92,.15) !important;
+  }
+
+  .dz-meta{
+    color:var(--muted);
+    font-size:12px;
+  }
+
+  .file-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .file-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#fff;
+  }
+
+  .file-left{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    min-width:0;
+  }
+
+  .file-name{
+    font-weight:600;
+    font-size:14px;
+    color:#1e3a5f;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    max-width: 620px;
+  }
+
+  .file-size{
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  .file-remove{
+    width:auto !important;
+    padding:8px 10px !important;
+    border-radius:10px !important;
+    font-size:13px !important;
+    background:linear-gradient(180deg,#d64545,#b00020) !important;
+    box-shadow:none !important;
+  }
+}
+
+  [hidden] { display: none !important; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="outer">
+  <form method="post" enctype="multipart/form-data">
+    <h1>Envio de E-mails de Cotação</h1>
+
+    <div class="row2">
+      <div>
+        <label for="corretora">Corretora</label>
+        <select id="corretora" name="corretora" required>
+          <option value="" disabled selected>Selecione...</option>
+          <option value="INTER RISK">INTER RISK</option>
+          <option value="CAMED">CAMED</option>
+        </select>
+      </div>
+      <div>
+        <label for="ramo">Ramo</label>
+        <select id="ramo" name="ramo" required>
+          <option value="" disabled selected>Selecione...</option>
+          <option value="RC">RC</option>
+          <option value="PROPERTY">PROPERTY</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="empresa">Empresa</label>
+        <input type="text" id="empresa" name="empresa" placeholder="Nome da empresa" required />
+      </div>
+      <div>
+        <label for="cnpj">CNPJ</label>
+        <input type="text" id="cnpj" name="cnpj" placeholder="00.000.000/0001-00" required />
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="prazo">Prazo</label>
+        <input type="text" id="prazo" name="prazo" placeholder="ex.: 10/09/2025" required />
+      </div>
+
+      <div>
+        <label for="endereco">Endereço</label>
+        <input type="text" id="endereco" name="endereco" placeholder="ex.: Av. Exemplo, 100" required />
+      </div>
+    </div>
+
+      <div>
+        <label for="cc_padrao">Cc (opcional)</label>
+        <input type="text" id="cc_padrao" name="cc_padrao" value="" />
+      </div>
+
+    <div class="row2">
+      <div>
+        <label for="atividade_principal">Atividade Principal</label>
+        <input type="text" id="atividade_principal" name="atividade_principal" placeholder="Varejo" />
+      </div>
+
+      <div>
+        <label for="vigencia">Vigência</label>
+        <input type="text" id="vigencia" name="vigencia" placeholder="23/10/2025 - 23/10/2026" />
+      </div>
+    </div>
+
+      <div>
+        <label for="seg_renovacao">É uma renovação de qual seguradora?</label>
+        <input type="text" id="seg_renovacao" name="seg_renovacao" placeholder="Tokio Marine" />
+      </div>
+
+      <div>
+        <label for="link_pasta_grande">Cole o Link da sua pasta de arquivos, caso necessário</label>
+        <input type="text" id="link_pasta_grande" name="link_pasta_grande"/>
+      </div>
+
+    <label>Anexos</label>
+
+    <div id="dropzone" class="dropzone">
+      <div class="dz-top">
+        <div>
+          <div class="dz-title">Arraste arquivos aqui</div>
+          <div class="dz-meta">Você pode adicionar aos poucos (de pastas diferentes) e remover antes de enviar.</div>
+        </div>
+
+        <div class="dz-actions">
+          <button type="button" class="dz-btn" id="btnAddFiles">Adicionar arquivos</button>
+          <button type="button" class="dz-btn" id="btnClearFiles" style="background:linear-gradient(180deg,#6b7280,#4b5563);box-shadow:none;">
+            Limpar lista
+          </button>
+        </div>
+      </div>
+
+      <input id="fileInputAnexos" type="file" name="anexos" multiple hidden />
+
+      <ul id="fileList" class="file-list"></ul>
+
+      <div class="hint" id="fileHint">Nenhum arquivo adicionado ainda.</div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label><input type="checkbox" id="enviar_todas" name="enviar_todas" /> Enviar para TODAS as seguradoras deste contexto</label>
+      </div>
+    </div>
+
+    <div id="grupo-limites-rc" class="row" hidden>
+      <div>
+        <label for="limite1">Limite 1</label>
+        <input type="text" id="limite1" name="limite1" class="moeda" placeholder="5.000.000,00" />
+      </div>
+      <div>
+        <label for="limite2">Limite 2</label>
+        <input type="text" id="limite2" name="limite2" class="moeda" />
+      </div>
+      <div>
+        <label for="limite3">Limite 3</label>
+        <input type="text" id="limite3" name="limite3" class="moeda" />
+      </div>
+    </div>
+
+    <div id="grupo-valor-risco" class="row" hidden>
+      <div>
+        <label for="valor_risco">Valor em Risco</label>
+        <input type="text" id="valor_risco" name="valor_risco" class="moeda" placeholder="5.000,00" />
+      </div>
+    </div>
+
+    <div>
+      <label>Selecione seguradoras (preenchido automaticamente pela Corretora/Ramo)</label>
+      <div id="lista-seguradoras" class="checklist"></div>
+      <div class="hint">Se marcar "Enviar para TODAS", a seleção acima é ignorada.</div>
+    </div>
+
+    <div class="actions">
+      <input type="submit" value="Gerar e-mails" />
+      <button type="reset">Limpar</button>
+      <button type="button" onclick="window.location.href='{{ url_for('email_ramos.envio_email_ramos_elementares') }}'">Recarregar</button>
+    </div>
+
+    <input type="hidden" id="seguradoras_escolhidas" name="seguradoras_escolhidas" />
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function carregarSeguradoras() {
+  const corretoraEl = document.getElementById('corretora');
+  const ramoEl = document.getElementById('ramo');
+  const enviarTodasEl = document.getElementById('enviar_todas');
+  const box = document.getElementById('lista-seguradoras');
+
+  const corretora = (corretoraEl?.value || '').trim();
+  const ramo = (ramoEl?.value || '').trim();
+
+  box.innerHTML = '';
+
+  if (!corretora || !ramo) {
+    enviarTodasEl.checked = false;
+    box.innerHTML = '<div class="hint">Selecione Corretora e Ramo para listar as seguradoras.</div>';
+    return;
+  }
+
+  box.innerHTML = '<div class="hint">Carregando seguradoras…</div>';
+
+  try {
+    const url = `/seguradoras_ramos_elementares?corretora=${encodeURIComponent(corretora)}&ramo=${encodeURIComponent(ramo)}`;
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error('Falha ao carregar seguradoras');
+    const data = await resp.json();
+
+    box.innerHTML = '';
+    (data.seguradoras || []).forEach((nome) => {
+      const id = 'seg_' + String(nome).replace(/\W+/g,'_');
+      const wrap = document.createElement('div');
+      wrap.className = 'item';
+      wrap.innerHTML = `
+        <input class="seg-check" type="checkbox" id="${id}" value="${nome}">
+        <label for="${id}">${nome}</label>
+      `;
+      box.appendChild(wrap);
+    });
+
+    if (!box.children.length) {
+      enviarTodasEl.checked = false;
+      box.innerHTML = '<div class="hint">Nenhuma seguradora encontrada.</div>';
+      return;
+    }
+
+    if (enviarTodasEl.checked) {
+      box.querySelectorAll('.seg-check').forEach(cb => cb.checked = true);
+    }
+
+    function syncEnviarTodas() {
+      const checks = [...box.querySelectorAll('.seg-check')];
+      const allChecked = checks.length > 0 && checks.every(cb => cb.checked);
+      enviarTodasEl.checked = allChecked;
+    }
+
+    box.addEventListener('change', (e) => {
+      if (e.target.classList.contains('seg-check')) {
+        syncEnviarTodas();
+      }
+    });
+
+    box._syncEnviarTodas = syncEnviarTodas;
+    syncEnviarTodas();
+
+  } catch (e) {
+    console.error(e);
+    document.getElementById('enviar_todas').checked = false;
+    box.innerHTML = '<div class="hint">Erro ao carregar seguradoras.</div>';
+  }
+}
+
+document.getElementById('corretora').addEventListener('change', carregarSeguradoras);
+document.getElementById('ramo').addEventListener('change', carregarSeguradoras);
+
+document.getElementById('enviar_todas').addEventListener('change', function() {
+  const marcar = this.checked;
+  document.querySelectorAll('.seg-check').forEach(cb => { cb.checked = marcar; });
+});
+
+function prepararCamposAntesDoEnvio() {
+  const enviarTodasEl = document.getElementById('enviar_todas');
+  const checks = [...document.querySelectorAll('.seg-check')];
+  const selecionadas = checks.filter(cb => cb.checked).map(cb => cb.value);
+
+  enviarTodasEl.checked = checks.length > 0 && checks.every(cb => cb.checked);
+  document.getElementById('seguradoras_escolhidas').value = selecionadas.join('|');
+}
+
+function atualizarCamposPorRamo() {
+  const ramoEl = document.getElementById('ramo');
+  const grupoRC = document.getElementById('grupo-limites-rc');
+  const grupoProperty = document.getElementById('grupo-valor-risco');
+
+  grupoRC.hidden = true;
+  grupoProperty.hidden = true;
+
+  grupoRC.querySelectorAll('input').forEach(i => i.required = false);
+  grupoProperty.querySelectorAll('input').forEach(i => i.required = false);
+
+  if (ramoEl.value === 'RC') {
+    grupoRC.hidden = false;
+    grupoRC.querySelectorAll('input').forEach(i => i.required = true);
+  } else if (ramoEl.value === 'PROPERTY') {
+    grupoProperty.hidden = false;
+    grupoProperty.querySelectorAll('input').forEach(i => i.required = true);
+  }
+}
+
+document.getElementById('ramo').addEventListener('change', atualizarCamposPorRamo);
+document.addEventListener('DOMContentLoaded', atualizarCamposPorRamo);
+
+// ====== REPOSITÓRIO DE ANEXOS (Dropzone + fila) ======
+(function(){
+  const dz = document.getElementById("dropzone");
+  const addBtn = document.getElementById("btnAddFiles");
+  const clearBtn = document.getElementById("btnClearFiles");
+  const input = document.getElementById("fileInputAnexos");
+  const list = document.getElementById("fileList");
+  const hint = document.getElementById("fileHint");
+  const form = document.querySelector("form");
+
+  if (!dz || !addBtn || !clearBtn || !input || !list || !hint || !form) return;
+
+  let filesQueue = [];
+
+  function formatKB(bytes){
+    const kb = bytes / 1024;
+    if (kb < 1024) return `${Math.round(kb)} KB`;
+    return `${(kb/1024).toFixed(2)} MB`;
+  }
+
+  function render(){
+    list.innerHTML = "";
+    if (!filesQueue.length){
+      hint.textContent = "Nenhum arquivo adicionado ainda.";
+      hint.style.display = "block";
+      return;
+    }
+    hint.style.display = "none";
+
+    filesQueue.forEach((f, idx) => {
+      const li = document.createElement("li");
+      li.className = "file-item";
+
+      const left = document.createElement("div");
+      left.className = "file-left";
+
+      const name = document.createElement("div");
+      name.className = "file-name";
+      name.title = f.name;
+      name.textContent = f.name;
+
+      const size = document.createElement("div");
+      size.className = "file-size";
+      size.textContent = formatKB(f.size);
+
+      left.appendChild(name);
+      left.appendChild(size);
+
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "file-remove";
+      rm.textContent = "Remover";
+      rm.addEventListener("click", () => {
+        filesQueue.splice(idx, 1);
+        render();
+      });
+
+      li.appendChild(left);
+      li.appendChild(rm);
+      list.appendChild(li);
+    });
+  }
+
+  function addFiles(fileList){
+    for (const f of fileList){
+      const exists = filesQueue.some(x => x.name === f.name && x.size === f.size);
+      if (!exists) filesQueue.push(f);
+    }
+    render();
+  }
+
+  addBtn.addEventListener("click", () => input.click());
+  input.addEventListener("change", (e) => addFiles(e.target.files));
+
+  clearBtn.addEventListener("click", () => {
+    filesQueue = [];
+    input.value = "";
+    render();
+  });
+
+  dz.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dz.classList.add("is-dragover");
+  });
+
+  dz.addEventListener("dragleave", () => dz.classList.remove("is-dragover"));
+
+  dz.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dz.classList.remove("is-dragover");
+    if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    prepararCamposAntesDoEnvio();
+
+    const fd = new FormData(form);
+
+    fd.delete("anexos");
+    filesQueue.forEach(f => fd.append("anexos", f));
+
+    try{
+      const resp = await fetch(form.action || window.location.href, {
+        method: "POST",
+        body: fd
+      });
+
+      if (!resp.ok){
+        alert("Erro ao enviar. Verifique os campos e tente novamente.");
+        return;
+      }
+
+      alert("E-mails gerados com sucesso!");
+      filesQueue = [];
+      render();
+      form.reset();
+
+      if (typeof carregarSeguradoras === "function") carregarSeguradoras();
+      if (typeof atualizarCamposPorRamo === "function") atualizarCamposPorRamo();
+
+    } catch(err){
+      console.error(err);
+      alert("Falha de conexão ao enviar.");
+    }
+  });
+
+  render();
+})();
+</script>
+{% endblock %}

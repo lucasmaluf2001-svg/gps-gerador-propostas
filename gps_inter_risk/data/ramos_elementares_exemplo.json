@@ -1,0 +1,118 @@
+{
+  "inter_risk": {
+    "RC": [
+      {
+        "Seguradora": "SEGURADORA ALPHA",
+        "Emails": [
+          "rc@seguradoraalpha.com.br",
+          "ana.santos@seguradoraalpha.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA BETA",
+        "Emails": [
+          "comercial.corporate@seguradorabeta.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA GAMMA",
+        "Emails": [
+          "responsabilidade.civil@seguradoragamma.com.br",
+          "marcos.pereira@seguradoragamma.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA DELTA",
+        "Emails": [
+          "rc.cotacao@seguradoradelta.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA EPSILON",
+        "Emails": [
+          "cotacao@seguradoraepsilon.com.br",
+          "julia.ferreira@seguradoraepsilon.com.br"
+        ]
+      }
+    ],
+    "PROPERTY": [
+      {
+        "Seguradora": "SEGURADORA ALPHA",
+        "Emails": [
+          "property@seguradoraalpha.com.br",
+          "ana.santos@seguradoraalpha.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA BETA",
+        "Emails": [
+          "comercial.corporate@seguradorabeta.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA GAMMA",
+        "Emails": [
+          "patrimonial@seguradoragamma.com.br",
+          "marcos.pereira@seguradoragamma.com.br",
+          "tatiana.lima@seguradoragamma.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA DELTA",
+        "Emails": [
+          "property.cotacao@seguradoradelta.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA EPSILON",
+        "Emails": [
+          "cotacao@seguradoraepsilon.com.br"
+        ]
+      }
+    ]
+  },
+  "camed": {
+    "RC": [
+      {
+        "Seguradora": "SEGURADORA ALPHA",
+        "Emails": [
+          "rc@seguradoraalpha.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA GAMMA",
+        "Emails": [
+          "responsabilidade.civil@seguradoragamma.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA DELTA",
+        "Emails": [
+          "rc.cotacao@seguradoradelta.com.br",
+          "paulo.mendes@seguradoradelta.com.br"
+        ]
+      }
+    ],
+    "PROPERTY": [
+      {
+        "Seguradora": "SEGURADORA ALPHA",
+        "Emails": [
+          "property@seguradoraalpha.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA GAMMA",
+        "Emails": [
+          "patrimonial@seguradoragamma.com.br"
+        ]
+      },
+      {
+        "Seguradora": "SEGURADORA DELTA",
+        "Emails": [
+          "property.cotacao@seguradoradelta.com.br",
+          "paulo.mendes@seguradoradelta.com.br"
+        ]
+      }
+    ]
+  }
+}

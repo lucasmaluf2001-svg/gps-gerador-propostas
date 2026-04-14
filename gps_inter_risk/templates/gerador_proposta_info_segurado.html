@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}
+Gerador de Propostas — Informações do Segurado
+{% endblock %}
+
+{% block extra_head %}
+<style>
+  .gerador-outer{
+    min-height: calc(100vh - 56px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  form{
+    width: min(600px, 100%);
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: clamp(24px, 4vw, 40px);
+    animation: fadeIn .35s ease-out;
+  }
+  h2{
+    margin: 24px 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  textarea{
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  textarea:focus{
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px rgba(155,212,244,.25);
+  }
+  button{
+    margin-top: 20px;
+    width: 100%;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--brand), var(--brand-mid));
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: .2px;
+    transition: transform .04s ease, filter .2s ease, box-shadow .2s ease;
+    box-shadow: 0 6px 16px rgba(0,43,92,.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  button:hover{ filter: brightness(1.05) }
+  button:active{ transform: translateY(1px) }
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(6px) }
+    to{   opacity:1; transform:translateY(0) }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="gerador-outer">
+  <form method="post">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;font-size:13px;font-weight:600;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">1</span>
+      <span style="color:var(--muted);">Configuração</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;">2</span>
+      <span style="color:var(--brand);">Info. Segurado</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">3</span>
+      <span style="color:var(--muted);">Info. Seguro</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">4</span>
+      <span style="color:var(--muted);">Prêmios</span>
+    </div>
+
+    <h1>Informações do Segurado</h1>
+
+    <h2>Dados do Segurado e Cossegurados</h2>
+
+    <label for="cliente">Nome do Cliente</label>
+    <input type="text" name="cliente" id="cliente" placeholder="Ex.: Inter Risk Services" required>
+
+    <label for="cnpj">CNPJ</label>
+    <input type="text" name="cnpj" id="cnpj" placeholder="XX.XXX.XXX/XXXX-XX" required>
+
+    <label for="endereco_sede">Endereço Sede</label>
+    <input type="text" name="endereco_sede" id="endereco_sede" placeholder="Ex.: Rua Exemplo, 123 - São Paulo/SP">
+
+    <label for="cossegurados">Cossegurado(s) e CNPJ</label>
+    <textarea name="cossegurados" id="cossegurados" rows="4"
+      placeholder="Razão Social Cossegurado - XX.XXX.XXX/XXXX-XX;&#10;Razão Social Cossegurado - XX.XXX.XXX/XXXX-XX;"></textarea>
+
+    <h2>Faturamento</h2>
+
+    <label for="faturamento_bruto">Faturamento Bruto Anual</label>
+    <input type="text" name="faturamento_bruto" id="faturamento_bruto" class="moeda" placeholder="Ex.: 200.000.000,00" >
+
+    <label for="moeda_faturamento">Moeda do Faturamento</label>
+    <select name="moeda_faturamento" id="moeda_faturamento" required>
+      <option value="R$">Real (R$)</option>
+      <option value="$">Dólar (US$)</option>
+    </select>
+
+    <h2>Representante do Segurado</h2>
+
+    <label for="nome_representante_segurado">Nome</label>
+    <input type="text" name="nome_representante_segurado" id="nome_representante_segurado" placeholder="Ex.: Juliano Soares" >
+
+    <label for="telefone_representante_segurado">Telefone</label>
+    <input type="text" name="telefone_representante_segurado" id="telefone_representante_segurado" class="telefone" placeholder="(21) 96878-0321" >
+
+    <label for="email_representante_segurado">E-mail</label>
+    <input type="text" name="email_representante_segurado" id="email_representante_segurado" placeholder="Ex.: juliano.soares@exemplo.com.br" >
+
+    <button type="submit">
+      <i class="fa-solid fa-arrow-right"></i>
+      Próximo
+    </button>
+  </form>
+</div>
+{% endblock %}

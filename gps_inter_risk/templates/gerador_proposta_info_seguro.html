@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}
+Gerador de Propostas — Informações do Seguro
+{% endblock %}
+
+{% block extra_head %}
+<style>
+  .gerador-outer{
+    min-height: calc(100vh - 56px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  form{
+    width: min(600px, 100%);
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: clamp(24px, 4vw, 40px);
+    animation: fadeIn .35s ease-out;
+  }
+  h2{
+    margin: 24px 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  button{
+    margin-top: 20px;
+    width: 100%;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--brand), var(--brand-mid));
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: .2px;
+    transition: transform .04s ease, filter .2s ease, box-shadow .2s ease;
+    box-shadow: 0 6px 16px rgba(0,43,92,.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  button:hover{ filter: brightness(1.05) }
+  button:active{ transform: translateY(1px) }
+  .vigencia-row{
+    display: flex;
+    gap: 12px;
+  }
+  .vigencia-row > div{ flex: 1; }
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(6px) }
+    to{   opacity:1; transform:translateY(0) }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="gerador-outer">
+  <form method="post">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;font-size:13px;font-weight:600;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">1</span>
+      <span style="color:var(--muted);">Configuração</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">2</span>
+      <span style="color:var(--muted);">Info. Segurado</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;">3</span>
+      <span style="color:var(--brand);">Info. Seguro</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">4</span>
+      <span style="color:var(--muted);">Prêmios</span>
+    </div>
+
+    <h1>Informações do Seguro</h1>
+
+    <h2>Dados do Seguro</h2>
+
+    <label for="proposta_interface">N° Proposta Interface</label>
+    <input type="text" name="proposta_interface" id="proposta_interface">
+
+    <label for="modalidade">Modalidade</label>
+    <input type="text" name="modalidade" id="modalidade" placeholder="Ex.: Riscos Nomeados">
+
+    <label for="atividade_principal">Atividade Principal</label>
+    <input type="text" name="atividade_principal" id="atividade_principal" placeholder="Ex.: Varejo">
+
+    <h2>Vigência</h2>
+
+    <div class="vigencia-row">
+      <div>
+        <label for="inicio_vigencia">Início de Vigência</label>
+        <input type="date" name="inicio_vigencia" id="inicio_vigencia" required>
+      </div>
+      <div>
+        <label for="fim_vigencia">Fim de Vigência</label>
+        <input type="date" name="fim_vigencia" id="fim_vigencia" required>
+      </div>
+    </div>
+
+    <h2>Tipo de Vigência para Cotação</h2>
+    <div id="vigencia-tipo" style="display:flex; gap:24px; margin-bottom:16px;">
+      <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:500;">
+        <input type="checkbox" name="vigencia_12" value="1"> 12 Meses
+      </label>
+      <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:500;">
+        <input type="checkbox" name="vigencia_18" value="1"> 18 Meses
+      </label>
+    </div>
+
+    <label for="territorio">Território</label>
+    <input type="text" name="territorio" id="territorio" placeholder="Ex.: Brasil">
+
+    <h2>Condição Comercial</h2>
+
+    <label for="valor_risco">Valor em Risco</label>
+    <input type="text" name="valor_risco" id="valor_risco" class="moeda" placeholder="Ex.: 50.000.000,00" required>
+
+    <button type="submit">
+      <i class="fa-solid fa-arrow-right"></i>
+      Próximo
+    </button>
+  </form>
+</div>
+
+<script>
+  document.querySelector('form').addEventListener('submit', function(e) {
+    var v12 = document.querySelector('input[name="vigencia_12"]');
+    var v18 = document.querySelector('input[name="vigencia_18"]');
+    if (!v12.checked && !v18.checked) {
+      e.preventDefault();
+      alert('Selecione ao menos um tipo de vigência (12 Meses e/ou 18 Meses).');
+    }
+  });
+</script>
+{% endblock %}

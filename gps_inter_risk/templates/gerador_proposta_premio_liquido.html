@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}
+Gerador de Propostas
+{% endblock %}
+
+{% block extra_head %}
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:    #002b5c;
+      --brand-mid:#013570;
+      --surface:  #ffffff;
+      --bg:       #f0f4f9;
+      --border:   #dde6f0;
+      --text:     #0f1f33;
+      --muted:    #5a7291;
+      --radius:   14px;
+      --shadow:   0 2px 12px rgba(0,43,92,0.08);
+      --ring:     #9bd4f4;
+    }
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      background: var(--bg);
+    }
+
+    .outer{
+      min-height: calc(100vh - 56px);
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:4vw 20px;
+    }
+
+    form{
+      width:min(880px,100%);
+      background:var(--surface);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:clamp(20px,4vw,36px);
+      animation:fadeIn .35s ease-out;
+      border:1px solid var(--border);
+    }
+    h1{
+      margin:0 0 24px 0;
+      text-align:center;
+      font-weight:700;
+      color:var(--brand);
+      font-size:clamp(22px,3.2vw,28px);
+    }
+    h2{
+      margin:28px 0 14px;
+      font-weight:600;
+      font-size:17px;
+      color:var(--brand-mid);
+      border-left:4px solid var(--brand);
+      padding-left:10px;
+    }
+    label{
+      display:block;
+      font-weight:600;
+      font-size:14px;
+      color:#1e3a5f;
+      margin:12px 0 6px;
+    }
+    input{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      font-size:15px;
+      transition:border-color .2s, box-shadow .2s;
+      outline:none;
+      margin-bottom:16px;
+    }
+    input:focus{
+      border-color:var(--ring);
+      box-shadow:0 0 0 3px rgba(155,212,244,.25);
+    }
+    button{
+      margin-top:18px;
+      width:100%;
+      padding:13px 16px;
+      border:0;
+      border-radius:12px;
+      background:linear-gradient(180deg,var(--brand),var(--brand-mid));
+      color:#fff;
+      font-weight:700;
+      font-size:16px;
+      cursor:pointer;
+      letter-spacing:.2px;
+      transition:transform .04s ease, filter .2s ease, box-shadow .2s ease;
+      box-shadow:0 6px 16px rgba(0,43,92,.22);
+    }
+    button:hover{ filter:brightness(1.06) }
+    button:active{ transform:translateY(1px) }
+
+    .alert{
+      background:#fffbea;
+      border:1px solid #f2e394;
+      color:#7c5e10;
+      padding:10px 12px;
+      border-radius:10px;
+      margin-bottom:12px;
+      font-size:14px;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(6px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    @media(max-width:600px){
+      form{ border-radius:12px }
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="outer">
+  <form method="post">
+    {% if session.get('categoria') == 'ramos_elementares' %}
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;font-size:13px;font-weight:600;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">1</span>
+      <span style="color:var(--muted);">Configuração</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">2</span>
+      <span style="color:var(--muted);">Info. Segurado</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">3</span>
+      <span style="color:var(--muted);">Info. Seguro</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;">4</span>
+      <span style="color:var(--brand);">Prêmios</span>
+    </div>
+    {% else %}
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;font-size:13px;font-weight:600;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dde6f0;color:var(--muted);font-size:12px;">1</span>
+      <span style="color:var(--muted);">Configuração</span>
+      <span style="color:var(--muted);font-size:11px;margin:0 2px;">›</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;">2</span>
+      <span style="color:var(--brand);">Prêmios Líquidos</span>
+    </div>
+    {% endif %}
+    <h1>Formulário Completo para Prêmios Líquidos</h1>
+
+    {% if error_msg %}
+      <div class="alert">{{ error_msg }}</div>
+    {% endif %}
+
+    {% if categoria == 'ramos_elementares' %}
+
+      {% if vigencia_12 %}
+      <h2 style="margin-top:24px; font-size:18px; border-left-color:#0a7e3f;">Vigência de 12 Meses</h2>
+      {% for seguradora in seguradoras %}
+        {% set idx = loop.index0 %}
+        <label for="premios_liquidos_12_{{ idx }}_0">
+          Prêmio líquido — {{ seguradora|trim }} (12 meses):
+        </label>
+        <input
+          type="text"
+          id="premios_liquidos_12_{{ idx }}_0"
+          name="premios_liquidos_12_{{ idx }}_0"
+          class="moeda"
+          required
+        >
+      {% endfor %}
+      {% endif %}
+
+      {% if vigencia_18 %}
+      <h2 style="margin-top:24px; font-size:18px; border-left-color:#b45309;">Vigência de 18 Meses</h2>
+      {% for seguradora in seguradoras %}
+        {% set idx = loop.index0 %}
+        <label for="premios_liquidos_18_{{ idx }}_0">
+          Prêmio líquido — {{ seguradora|trim }} (18 meses):
+        </label>
+        <input
+          type="text"
+          id="premios_liquidos_18_{{ idx }}_0"
+          name="premios_liquidos_18_{{ idx }}_0"
+          class="moeda"
+          required
+        >
+      {% endfor %}
+      {% endif %}
+
+    {% else %}
+
+    {% for seguradora in seguradoras %}
+      {% set idx = loop.index0 %}
+      <h2>Seguradora: {{ seguradora|trim }}</h2>
+
+      {% for limite in limites %}
+        {% set jdx = loop.index0 %}
+        <label for="premios_liquidos_{{ idx }}_{{ jdx }}">
+          Insira o prêmio líquido da seguradora "{{ seguradora|trim }}" para o limite "{{ limite }}":
+        </label>
+        <input
+          type="text"
+          id="premios_liquidos_{{ idx }}_{{ jdx }}"
+          name="premios_liquidos_{{ idx }}_{{ jdx }}"
+          class="moeda"
+          required
+        >
+      {% endfor %}
+    {% endfor %}
+
+    {% endif %}
+
+    <button type="submit">Gerar Documento</button>
+  </form>
+</div>
+{% endblock %}

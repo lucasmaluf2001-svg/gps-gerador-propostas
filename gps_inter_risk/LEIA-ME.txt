@@ -1,0 +1,66 @@
+============================================================
+  GPS Inter Risk - Ferramentas
+============================================================
+
+PRE-REQUISITOS
+--------------
+1. Python 3.10 ou superior instalado
+   Baixe em: https://www.python.org/downloads/
+   IMPORTANTE: marque "Add Python to PATH" durante a instalacao
+
+2. Microsoft Outlook instalado e configurado com seu e-mail
+
+COMO INICIAR
+------------
+Dê duplo clique no arquivo:
+
+    iniciar_servidor.bat
+
+Na primeira execucao ele vai:
+  - Criar o ambiente virtual (.venv)
+  - Instalar todas as dependencias automaticamente
+  - Iniciar o servidor Flask
+
+Aguarde a mensagem:
+    [ok] Iniciando Flask em http://127.0.0.1:5001
+
+COMO ACESSAR
+------------
+Abra o navegador e acesse:
+
+    http://127.0.0.1:5001
+
+PRIMEIRO ACESSO (NOVO USUARIO)
+-------------------------------
+Na primeira vez que rodar, o banco de usuarios estara vazio.
+Voce precisara criar um usuario admin pelo terminal:
+
+  1. Com o servidor rodando, abra outro terminal na pasta do projeto
+  2. Ative o ambiente virtual:
+       .venv\Scripts\activate
+  3. Abra o shell do Flask:
+       python -m flask shell
+  4. Execute:
+       from gps_inter_risk.models import db, User
+       u = User(username='admin', email='seu@email.com', role='admin')
+       u.set_password('sua_senha')
+       db.session.add(u)
+       db.session.commit()
+       exit()
+
+Ou solicite ao administrador que crie seu usuario pela pagina
+"Gerenciar Usuarios" dentro do sistema.
+
+PARA FECHAR O SERVIDOR
+-----------------------
+Pressione CTRL+C no terminal do servidor.
+
+PROBLEMAS COMUNS
+-----------------
+- "python nao e reconhecido": Python nao esta no PATH. Reinstale
+  marcando "Add Python to PATH".
+- Porta 5001 em uso: feche outra instancia do servidor ou reinicie.
+- Erro de Outlook: certifique-se de que o Outlook esta aberto antes
+  de usar as funcoes de envio de e-mail.
+
+============================================================

@@ -1,0 +1,37 @@
+[
+  {
+    "Seguradora": "SEGURADORA ALPHA",
+    "Emails": [
+      "portos@seguradoraalpha.com.br",
+      "rodrigo.silva@seguradoraalpha.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA BETA",
+    "Emails": [
+      "cotacao.portos@seguradorabeta.com.br",
+      "vanessa.almeida@seguradorabeta.com.br",
+      "igor.pereira@seguradorabeta.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA GAMMA",
+    "Emails": [
+      "operadores.portuarios@seguradoragamma.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA DELTA",
+    "Emails": [
+      "portos@seguradoradelta.com.br",
+      "camila.souza@seguradoradelta.com.br"
+    ]
+  },
+  {
+    "Seguradora": "SEGURADORA EPSILON",
+    "Emails": [
+      "cotacao@seguradoraepsilon.com.br",
+      "lucas.barros@seguradoraepsilon.com.br"
+    ]
+  }
+]

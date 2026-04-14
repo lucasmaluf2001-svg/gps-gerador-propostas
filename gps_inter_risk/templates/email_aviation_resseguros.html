@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Envio de E-mails de Cotação Aviation Resseguros{% endblock %}
+
+{% block extra_head %}
+<style>
+form.form-page{
+    width:min(980px,100%);
+    background:var(--surface);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+    padding:clamp(20px,4vw,36px);
+    animation:fadeIn .35s ease-out;
+  }
+h2{
+    margin:20px 0 12px;
+    font-size:11px;
+    font-weight:700;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.9px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:8px;
+  }
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:24px;}
+  .card{background:#f8fafd;border-radius:var(--radius);padding:18px;border:1px solid var(--border);}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="outer">
+  <form method="post" enctype="multipart/form-data" class="form-page">
+    <h1>Envio de E-mails de Cotação Aviation Resseguros</h1>
+
+    <div class="layout">
+      <section class="card main">
+        <div class="row2">
+          <div>
+            <label for="corretora">Corretora</label>
+            <select id="corretora" name="corretora" required>
+              <option value="" disabled selected>Selecione...</option>
+              <option value="INTER RISK">INTER RISK</option>
+              <option value="CAMED">CAMED</option>
+            </select>
+          </div>
+          <div>
+            <label for="moeda">Moeda</label>
+            <select id="moeda" name="moeda" required>
+              <option value="" disabled selected>Selecione...</option>
+              <option value="REAL">REAL</option>
+              <option value="DÓLAR">DÓLAR</option>
+            </select>
+          </div>
+          <div>
+            <label for="prazo">Prazo</label>
+            <input type="text" id="prazo" name="prazo" placeholder="ex.: 10/09/2025" required />
+          </div>
+          <div>
+            <label for="cc_padrao">Cc (opcional)</label>
+            <input type="text" id="cc_padrao" name="cc_padrao"
+                   value="" />
+          </div>
+        </div>
+
+        <div>
+          <label for="questionario">Questionário (Excel .xls/.xlsx)</label>
+          <input type="file" name="questionario" id="questionario" required>
+        </div>
+
+        <div>
+          <label for="anexos">Arquivos (múltiplos)</label>
+          <input type="file" id="anexos" name="anexos" multiple />
+        </div>
+      </section>
+
+      <aside class="card side">
+        <h2>Selecione seguradoras</h2>
+        <label class="inline">
+          <input type="checkbox" id="enviar_todas" name="enviar_todas" {{ 'checked' if enviar_todas }}>
+          Enviar para TODAS as seguradoras deste contexto
+        </label>
+        <div id="lista-seguradoras" class="checklist"></div>
+        <p class="hint">Se marcar "Enviar para TODAS", a seleção acima é ignorada.</p>
+      </aside>
+    </div>
+
+    <div class="actions">
+      <input type="submit" value="Gerar e-mails" />
+      <button type="reset">Limpar</button>
+      <button type="button" onclick="window.location.href='{{ url_for('email_aviation_resseguros.envio_email_aviation_resseguros') }}'">Recarregar</button>
+    </div>
+
+    <input type="hidden" id="seguradoras_escolhidas" name="seguradoras_escolhidas"
+           value="{{ '|'.join(seguradoras_escolhidas or []) }}">
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function carregarSeguradoras() {
+  const box = document.getElementById('lista-seguradoras');
+  const enviarTodasEl = document.getElementById('enviar_todas');
+  box.innerHTML = '<div class="hint">Carregando seguradoras…</div>';
+
+  try {
+    const resp = await fetch('/seguradoras_aviation_resseguros');
+    if (!resp.ok) throw new Error('Falha ao carregar seguradoras');
+    const data = await resp.json();
+
+    box.innerHTML = '';
+    (data.seguradoras || []).forEach((nome) => {
+      const id = 'seg_' + String(nome).replace(/\W+/g,'_');
+      const wrap = document.createElement('div');
+      wrap.className = 'item';
+
+      const input = document.createElement('input');
+      input.className = 'seg-check';
+      input.type = 'checkbox';
+      input.id = id;
+      input.value = nome;
+
+      const label = document.createElement('label');
+      label.setAttribute('for', id);
+      label.textContent = nome;
+
+      wrap.appendChild(input);
+      wrap.appendChild(label);
+      box.appendChild(wrap);
+    });
+
+    if (!box.children.length) {
+      enviarTodasEl.checked = false;
+      box.innerHTML = '<div class="hint">Nenhuma seguradora encontrada.</div>';
+      return;
+    }
+
+    const pre = (document.getElementById('seguradoras_escolhidas').value || '')
+      .split('|').map(s => s.toUpperCase()).filter(Boolean);
+
+    if (enviarTodasEl.checked) {
+      box.querySelectorAll('.seg-check').forEach(cb => cb.checked = true);
+    } else if (pre.length) {
+      box.querySelectorAll('.seg-check').forEach(cb => {
+        if (pre.includes(cb.value.toUpperCase())) cb.checked = true;
+      });
+    }
+
+    function syncEnviarTodas() {
+      const checks = [...box.querySelectorAll('.seg-check')];
+      const allChecked = checks.length > 0 && checks.every(cb => cb.checked);
+      enviarTodasEl.checked = allChecked;
+    }
+
+    box.addEventListener('change', (e) => {
+      if (e.target.classList.contains('seg-check')) {
+        syncEnviarTodas();
+      }
+    });
+
+    box._syncEnviarTodas = syncEnviarTodas;
+    syncEnviarTodas();
+
+  } catch (e) {
+    console.error(e);
+    document.getElementById('enviar_todas').checked = false;
+    box.innerHTML = '<div class="hint">Erro ao carregar seguradoras.</div>';
+  }
+}
+
+window.addEventListener('DOMContentLoaded', carregarSeguradoras);
+
+document.getElementById('enviar_todas').addEventListener('change', function() {
+  const marcar = this.checked;
+  document.querySelectorAll('.seg-check').forEach(cb => { cb.checked = marcar; });
+});
+
+document.querySelector('form').addEventListener('submit', function() {
+  const enviarTodasEl = document.getElementById('enviar_todas');
+  const checks = [...document.querySelectorAll('.seg-check')];
+  const selecionadas = checks.filter(cb => cb.checked).map(cb => cb.value);
+
+  enviarTodasEl.checked = checks.length > 0 && checks.every(cb => cb.checked);
+
+  document.getElementById('seguradoras_escolhidas').value = selecionadas.join('|');
+});
+</script>
+{% endblock %}

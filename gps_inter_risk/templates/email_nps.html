@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Envio de E-mails NPS{% endblock %}
+
+{% block extra_head %}{% endblock %}
+
+{% block content %}
+<div class="outer">
+  <form method="post" enctype="multipart/form-data">
+    <h1>Envio de E-mails NPS</h1>
+
+    <label>Arquivos (múltiplos)</label>
+    <input type="file" name="anexos" multiple />
+
+    <div class="row2">
+      <div>
+        <label><input type="checkbox" id="enviar_todas" name="enviar_todas" /> Enviar para TODAS as seguradoras deste contexto</label>
+      </div>
+    </div>
+
+    <div>
+      <label>Selecione seguradoras</label>
+      <div id="lista-seguradoras" class="checklist"></div>
+      <div class="hint">Se marcar "Enviar para TODAS", a seleção acima é ignorada.</div>
+    </div>
+
+    <div class="actions">
+      <input type="submit" value="Gerar e-mails" />
+      <button type="reset">Limpar</button>
+      <button type="button" onclick="window.location.href='{{ url_for('email_nps.envio_email_nps') }}'">Recarregar</button>
+    </div>
+
+    <input type="hidden" id="seguradoras_escolhidas" name="seguradoras_escolhidas" />
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function carregarSeguradoras() {
+  const box = document.getElementById('lista-seguradoras');
+  const enviarTodasEl = document.getElementById('enviar_todas');
+  box.innerHTML = '<div class="hint">Carregando seguradoras…</div>';
+
+  try {
+    const resp = await fetch('/clientes_nps');
+    if (!resp.ok) throw new Error('Falha ao carregar seguradoras');
+    const data = await resp.json();
+
+    box.innerHTML = '';
+    (data.seguradoras || []).forEach((nome) => {
+      const id = 'seg_' + String(nome).replace(/\W+/g,'_');
+      const wrap = document.createElement('div');
+      wrap.className = 'item';
+      wrap.innerHTML = `
+        <input class="seg-check" type="checkbox" id="${id}" value="${nome}">
+        <label for="${id}">${nome}</label>
+      `;
+      box.appendChild(wrap);
+    });
+
+    if (!box.children.length) {
+      box.innerHTML = '<div class="hint">Nenhuma seguradora encontrada.</div>';
+      return;
+    }
+
+    if (enviarTodasEl?.checked) {
+      box.querySelectorAll('.seg-check').forEach(cb => cb.checked = true);
+    }
+
+    function syncEnviarTodas() {
+      const checks = [...box.querySelectorAll('.seg-check')];
+      const allChecked = checks.length > 0 && checks.every(cb => cb.checked);
+      enviarTodasEl.checked = allChecked;
+    }
+
+    box.addEventListener('change', (e) => {
+      if (e.target.classList.contains('seg-check')) {
+        syncEnviarTodas();
+      }
+    });
+
+    box._syncEnviarTodas = syncEnviarTodas;
+    syncEnviarTodas();
+
+  } catch (e) {
+    box.innerHTML = '<div class="hint">Erro ao carregar seguradoras.</div>';
+    console.error(e);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', carregarSeguradoras);
+
+document.getElementById('enviar_todas').addEventListener('change', function() {
+  const marcar = this.checked;
+  document.querySelectorAll('.seg-check').forEach(cb => { cb.checked = marcar; });
+});
+
+document.querySelector('form').addEventListener('submit', function() {
+  const enviarTodasEl = document.getElementById('enviar_todas');
+  const checks = [...document.querySelectorAll('.seg-check')];
+  const selecionadas = checks.filter(cb => cb.checked).map(cb => cb.value);
+
+  enviarTodasEl.checked = checks.length > 0 && checks.every(cb => cb.checked);
+
+  document.getElementById('seguradoras_escolhidas').value = selecionadas.join('|');
+});
+</script>
+{% endblock %}
